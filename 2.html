@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Catcher 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(160deg,#ffe5f1,#e9d9ff);
+ color:#b34e87;
+ user-select:none;
+}
+#game{
+ width:100vw;height:100dvh;
+ position:relative;overflow:hidden;
+}
+#header{
+ position:absolute;top:15px;width:100%;
+ display:flex;justify-content:space-around;
+ font-weight:bold;font-size:18px;z-index:5;
+}
+.stat{
+ background:#ffffffc9;padding:12px 20px;
+ border-radius:18px;
+ box-shadow:0 4px 15px #d98ab333;
+}
+#basket{
+ position:absolute;bottom:35px;left:50%;
+ transform:translateX(-50%);
+ width:95px;height:62px;
+ font-size:60px;line-height:62px;
+ text-align:center;z-index:3;
+ filter:drop-shadow(0 5px 5px #c76e9a66);
+}
+.heart{
+ position:absolute;top:-60px;
+ font-size:34px;z-index:2;
+ filter:drop-shadow(0 3px 5px #d66a9b55);
+}
+#start,#result{
+ position:absolute;inset:0;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ background:#ffeaf4eF;z-index:10;
+ text-align:center;padding:25px;
+}
+h1{font-size:32px;color:#df65a2}
+p{font-size:16px;line-height:1.6}
+button{
+ border:0;border-radius:25px;
+ padding:15px 35px;
+ background:linear-gradient(90deg,#ff80b5,#c78af2);
+ color:white;font-size:18px;
+ font-weight:bold;cursor:pointer;
+ box-shadow:0 5px 15px #d77ba855;
+}
+button:active{transform:scale(.95)}
+.hidden{display:none!important}
+#hint{
+ position:absolute;bottom:110px;
+ width:100%;text-align:center;
+ font-size:13px;opacity:.65;
+}
+.particle{
+ position:absolute;pointer-events:none;
+ animation:burst .8s forwards;
+ font-size:22px;z-index:8;
+}
+@keyframes burst{
+ to{transform:translateY(-70px) scale(1.8);opacity:0}
+}
+#result h1{font-size:38px}
+</style>
+</head>
+<body>
+
+<div id="game">
+
+ <div id="header">
+  <div class="stat">💗 Xal: <span id="score">0</span></div>
+  <div class="stat">⏱️ <span id="time">30</span>s</div>
+ </div>
+
+ <div id="basket">🧺</div>
+ <div id="hint">← Sola | Sağa → hərəkət et</div>
+
+ <div id="start">
+  <div style="font-size:75px">💗</div>
+  <h1>Ürəkləri tut!</h1>
+  <p>Ürəkləri səbətə yığ və mümkün qədər çox xal topla! 🎀</p>
+  <button id="startBtn">OYUNA BAŞLA 💕</button>
+ </div>
+
+ <div id="result" class="hidden">
+  <div style="font-size:75px">🏆</div>
+  <h1>Oyun bitdi!</h1>
+  <p>Topladığın ürəklər:</p>
+  <h1 id="finalScore">0 💗</h1>
+  <p id="comment"></p>
+  <button id="againBtn">YENİDƏN OYNA</button>
+ </div>
+
+</div>
+
+<script>
+const game=document.getElementById("game");
+const basket=document.getElementById("basket");
+const scoreEl=document.getElementById("score");
+const timeEl=document.getElementById("time");
+
+let score=0,time=30;
+let basketX=0;
+let hearts=[];
+let running=false;
+let spawnTimer;
+let clockTimer;
+let animationId;
+let keys={};
+
+function setBasket(x){
+ const max=game.clientWidth-basket.offsetWidth;
+ basketX=Math.max(0,Math.min(max,x));
+ basket.style.left=basketX+"px";
+ basket.style.transform="none";
+}
+
+function startGame(){
+ score=0;time=30;hearts=[];
+ scoreEl.textContent=score;
+ timeEl.textContent=time;
+
+ document.querySelectorAll(".heart").forEach(e=>e.remove());
+
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+
+ basket.style.display="block";
+ setBasket((game.clientWidth-basket.offsetWidth)/2);
+ running=true;
+
+ spawnTimer=setInterval(createHeart,650);
+
+ clockTimer=setInterval(()=>{
+  time--;
+  timeEl.textContent=time;
+  if(time<=0) endGame();
+ },1000);
+
+ loop();
+}
+
+function createHeart(){
+ if(!running)return;
+ const el=document.createElement("div");
+ el.className="heart";
+ el.textContent=["💗","💖","💕","💘"][Math.floor(Math.random()*4)];
+
+ const x=Math.random()*(game.clientWidth-40);
+ el.style.left=x+"px";
+ game.appendChild(el);
+
+ hearts.push({el,x,y:-50,speed:2+Math.random()*2});
+}
+
+function loop(){
+ if(!running)return;
+
+ if(keys.ArrowLeft||keys.a) setBasket(basketX-7);
+ if(keys.ArrowRight||keys.d) setBasket(basketX+7);const basketRect=basket.getBoundingClientRect();
+
+ hearts.forEach((h,i)=>{
+  h.y+=h.speed;
+  h.el.style.top=h.y+"px";
+
+  const heartRect=h.el.getBoundingClientRect();
+
+  if(
+   heartRect.bottom>=basketRect.top &&
+   heartRect.right>basketRect.left+8 &&
+   heartRect.left<basketRect.right-8
+  ){
+   score++;
+   scoreEl.textContent=score;
+   burst(h.x,h.y);
+   h.el.remove();
+   h.dead=true;
+  }
+  else if(h.y>game.clientHeight){
+   h.el.remove();
+   h.dead=true;
+  }
+ });
+
+ hearts=hearts.filter(h=>!h.dead);
+ animationId=requestAnimationFrame(loop);
+}
+
+function burst(x,y){
+ for(let i=0;i<5;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.textContent="💗";
+  p.style.left=x+"px";
+  p.style.top=y+"px";
+  game.appendChild(p);
+  setTimeout(()=>p.remove(),850);
+ }
+}
+
+function endGame(){
+ if(!running)return;
+ running=false;
+
+ clearInterval(spawnTimer);
+ clearInterval(clockTimer);
+ cancelAnimationFrame(animationId);
+
+ hearts.forEach(h=>h.el.remove());
+ hearts=[];
+
+ document.getElementById("finalScore").textContent=score+" 💗";
+
+ let comment=
+ score<10?"Bir az da məşq et, balaca! 🥹":
+ score<25?"Əla oynadın! 💕":
+ score<40?"Sən əsl ürək ustasısan! 😍":
+ "VAAAY! Sən ürək kraliçasısan! 👑💗";
+
+ document.getElementById("comment").textContent=comment;
+ document.getElementById("result").classList.remove("hidden");
+
+ for(let i=0;i<35;i++){
+  setTimeout(()=>{
+   const p=document.createElement("div");
+   p.className="particle";
+   p.textContent="💖";
+   p.style.left=Math.random()*innerWidth+"px";
+   p.style.top=Math.random()*innerHeight+"px";
+   game.appendChild(p);
+   setTimeout(()=>p.remove(),900);
+  },i*30);
+ }
+}
+
+document.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+});
+document.addEventListener("keyup",e=>{
+ keys[e.key]=false;
+});
+
+let touchX=null;
+
+game.addEventListener("touchstart",e=>{
+ if(!running)return;
+ touchX=e.touches[0].clientX;
+},{passive:true});
+
+game.addEventListener("touchmove",e=>{
+ if(!running)return;
+ const x=e.touches[0].clientX;
+ setBasket(basketX+(x-touchX));
+ touchX=x;
+},{passive:true});
+
+document.getElementById("startBtn").onclick=startGame;
+document.getElementById("againBtn").onclick=startGame;
+
+basket.style.display="none";
+</script>
+</body>
+</html>

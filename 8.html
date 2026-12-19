@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaddaş Oyunu ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #e8d8ff);
+    text-align: center;
+    color: #7b3561;
+    padding: 25px 12px;
+}
+
+h1 {
+    margin: 10px 0;
+}
+
+.info {
+    margin: 15px;
+    font-size: 18px;
+}
+
+.board {
+    width: min(100%, 390px);
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.card {
+    height: 105px;
+    border: none;
+    border-radius: 16px;
+    background: #ff8fbd;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px #0002;
+    transition: transform 0.25s, background 0.25s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card:active {
+    transform: scale(0.94);
+}
+
+.card.open {
+    background: white;
+    color: #e34d91;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background: #c6f5d5;
+    color: #328a59;
+    cursor: default;
+}
+
+button.restart {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #e94f96;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#message {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Yaddaş Oyunu ❤️</h1>
+<p>Eyni şəkilləri tap və bütün cütləri aç!</p>
+
+<div class="info">
+    <span>Hərəkət: <b id="moves">0</b></span>
+    &nbsp; | &nbsp;
+    <span>Cütlər: <b id="pairs">0</b>/6</span>
+</div>
+
+<div class="board" id="board"></div>
+
+<p id="message"></p>
+
+<button class="restart" onclick="startGame()">Yenidən oyna 🔄</button>
+
+<script>
+const symbols = ["❤️", "🌸", "🧸", "💍", "🍓", "🦋"];
+
+let firstCard = null;
+let secondCard = null;
+let locked = false;
+let moves = 0;
+let pairs = 0;
+
+const board = document.getElementById("board");
+
+function startGame() {
+    board.innerHTML = "";
+    firstCard = null;
+    secondCard = null;
+    locked = false;
+    moves = 0;
+    pairs = 0;
+
+    document.getElementById("moves").textContent = "0";
+    document.getElementById("pairs").textContent = "0";
+    document.getElementById("message").textContent = "";
+
+    let cards = [...symbols, ...symbols];
+
+    cards.sort(() => Math.random() - 0.5);
+
+    cards.forEach((symbol, index) => {
+        const card = document.createElement("button");
+
+        card.type = "button";
+        card.className = "card";
+        card.textContent = "?";
+        card.dataset.symbol = symbol;
+        card.dataset.index = index;
+
+        board.appendChild(card);
+    });
+}
+
+// Klik hadisəsi birbaşa bütün oyun sahəsinə qoşulur.
+board.addEventListener("click", function(event) {
+    const card = event.target.closest(".card");
+
+    if (!card || locked) return;
+    if (card.classList.contains("open")) return;
+    if (card.classList.contains("matched")) return;
+
+    flipCard(card);
+});
+
+function flipCard(card) {
+    card.classList.add("open");
+    card.textContent = card.dataset.symbol;
+
+    if (!firstCard) {
+        firstCard = card;
+        return;
+    }
+
+    secondCard = card;
+    moves++;
+
+    document.getElementById("moves").textContent = moves;
+
+    if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        pairs++;
+        document.getElementById("pairs").textContent = pairs;
+
+        firstCard = null;
+        secondCard = null;
+
+        if (pairs === 6) {
+            document.getElementById("message").textContent =
+                "Təbriklər! Bütün cütləri tapdın! ❤️";
+        }
+    } else {
+        locked = true;
+
+        setTimeout(() => {
+            firstCard.classList.remove("open");
+            secondCard.classList.remove("open");
+
+            firstCard.textContent = "?";
+            secondCard.textContent = "?";firstCard = null;
+            secondCard = null;
+            locked = false;
+        }, 900);
+    }
+}
+
+startGame();
+</script>
+
+</body>
+</html>

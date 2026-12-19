@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffdae9,#e5d5ff,#ffd6e8);
+    color: #c34d88;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(.95);}
+    to {opacity:1; transform:scale(1);}
+}
+
+h1 {
+    color: #e94e98;
+    font-size: clamp(30px,8vw,45px);
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.8;
+    color: #a45b8a;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff5e9e,#b46cff);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #c76da866;
+    margin-top: 25px;
+}
+
+button:active {
+    transform: scale(.94);
+}
+
+.big {
+    font-size: 90px;
+    margin-bottom: 20px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {transform:scale(1.15);}
+}
+
+/* BALLOONS */
+
+.balloon {
+    position: fixed;
+    bottom: -130px;
+    font-size: 55px;
+    animation: fly 9s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: .2;
+    }
+}
+
+/* GIFT */
+
+.gift {
+    font-size: 130px;
+    cursor: pointer;
+    transition: .5s;
+    animation: beat 1.5s infinite;
+}
+
+.gift.open {
+    transform: rotate(15deg) scale(1.3);
+    animation: none;
+}
+
+/* CAKE */
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 190px;
+    margin: 25px auto;
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 220px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+}
+
+.layer {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    width: 180px;
+    height: 75px;
+    background: #ff91bd;
+    border-radius: 12px 12px 20px 20px;
+}
+
+.layer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #fff0f6;
+    border-radius: 12px;
+}
+
+.top-layer {
+    position: absolute;
+    bottom: 90px;
+    left: 45px;
+    width: 130px;
+    height: 48px;
+    background: #c69aff;
+    border-radius: 12px 12px 5px 5px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 138px;
+    width: 9px;
+    height: 35px;
+    background: repeating-linear-gradient(
+        45deg,white,white 5px,#ff68a8 5px,#ff68a8 10px
+    );
+    border-radius: 5px;
+}
+
+.candle:nth-child(4) {left: 83px;}
+.candle:nth-child(5) {left: 105px;}
+.candle:nth-child(6) {left: 127px;}
+
+.flame {
+    position: absolute;
+    top: -18px;
+    left: 0;
+    width: 9px;
+    height: 16px;
+    background: #ffb52e;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 15px #ffb52e;
+    animation: flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+    to {transform: scale(.8) rotate(8deg);}
+}
+
+.flame.off {
+    display: none;
+}
+
+#cakeMessage {
+    display: none;
+    margin-top: 15px;
+}
+
+/* LETTER */
+
+.letter {
+    max-width: 390px;
+    width: 100%;
+    background: #fffafd;
+    padding: 30px 23px;
+    border-radius: 25px;
+    box-shadow: 0 12px 40px #b76a9c55;
+    line-height: 1.9;
+    color: #a45b89;
+}
+
+.letter h2 {
+    color: #e94e98;
+    margin-bottom: 18px;
+}
+
+.letter p {
+    white-space: pre-line;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1"><div class="big">🎀</div>
+
+    <h1>HEY, BIRTHDAY GIRL! 💗</h1>
+
+    <p>
+        Bu gün sənin günündür! 🥺<br>
+        Sənin üçün kiçik bir sürprizim var...
+    </p>
+
+    <button onclick="goTo(2)">
+        SÜRPRİZİ AÇ 🎁
+    </button>
+
+</section>
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+    <h1>SƏNİN ÜÇÜN! 🎁</h1>
+
+    <p>Hədiyyə qutusuna toxun... ❤️</p>
+
+    <div class="gift" id="gift">🎁</div>
+
+    <p id="giftText"></p>
+
+    <button id="giftButton" style="display:none" onclick="goTo(3)">
+        DAVAM ET 💗
+    </button>
+
+</section>
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+    <h1>HAPPY BIRTHDAY! 🎂</h1>
+
+    <p>İndi bir arzu tut və şamları söndür! ✨</p>
+
+    <div class="cake">
+
+        <div class="plate"></div>
+        <div class="layer"></div>
+        <div class="top-layer"></div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+    </div>
+
+    <button id="blowButton" onclick="blowCandles()">
+        ŞAMLARI SÖNDÜR 🕯️
+    </button>
+
+    <p id="cakeMessage">
+        ARZUN GERÇƏK OLSUN! 🥹❤️
+    </p>
+
+    <button id="cakeNext" style="display:none" onclick="goTo(4)">
+        SON SÜRPRİZ 💌
+    </button>
+
+</section>
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+    <div class="letter">
+
+        <h2>💌 SƏNƏ XÜSUSİ MƏKTUB</h2>
+
+        <p>
+Bu gün sənin dünyaya gəldiyin gündür.
+Və mən istəyirəm ki, bu gün üzündən
+təbəssüm heç əskik olmasın.
+
+Hər yeni yaşın sənə xoşbəxtlik,
+sağlamlıq, uğur və unudulmaz
+gözəl xatirələr gətirsin.
+
+Həmişə gül, həmişə parılda.
+Çünki sənin gülüşün çox gözəldir. ❤️
+
+Sənə ən gözəl arzularımı göndərirəm.
+
+          DOĞUM GÜNÜN MÜBARƏK! 🎂
+
+                ❤️
+        </p>
+
+    </div>
+
+    <button onclick="celebrate()">
+        SON BİR SÜRPRİZ ✨
+    </button>
+
+</section>
+
+<!-- SCREEN 5 -->
+
+<section class="screen" id="screen5">
+
+    <div class="big">🥹💗</div>
+
+    <h1>HAPPY BIRTHDAY!</h1>
+
+    <p>
+        Dünyanın ən gözəl qızına
+        ən gözəl arzular! 🌸
+        <br><br>
+        Bu gün sənin günündür. ❤️
+    </p>
+
+    <button onclick="goTo(1)">
+        YENİDƏN BAŞLA 💕
+    </button>
+
+</section>
+
+<script>
+
+function goTo(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+    
+    if (number === 2) createBalloons();
+    if (number === 4) confettiRain();
+}
+
+let giftOpened = false;
+
+document.getElementById("gift").addEventListener("click", () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    const gift = document.getElementById("gift");
+
+    gift.classList.add("open");
+    gift.textContent = "🎉";
+
+    document.getElementById("giftText").textContent =
+        "Sənə dünyalar qədər xoşbəxtlik arzulayıram! ❤️";
+
+    document.getElementById("giftButton").style.display = "inline-block";
+
+    confettiRain();
+});
+
+function blowCandles() {
+
+    document.querySelectorAll(".flame").forEach(flame => {
+        flame.classList.add("off");
+    });
+
+    document.getElementById("cakeMessage").style.display = "block";
+    document.getElementById("blowButton").style.display = "none";
+    document.getElementById("cakeNext").style.display = "inline-block";
+
+    confettiRain();
+}
+
+function createBalloons() {
+
+    if (document.querySelectorAll(".balloon").length > 0) return;
+
+    for (let i = 0; i < 12; i++) {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+        balloon.textContent = ["🎈","💗","🎈","💕"][i % 4];
+
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 5 + "s";
+        balloon.style.animationDuration = (7 + Math.random() * 5) + "s";
+
+        document.body.appendChild(balloon);
+    }
+}
+
+function confettiRain() {
+
+    for (let i = 0; i < 65; i++) {const piece = document.createElement("div");
+
+        piece.className = "confetti";
+        piece.textContent = ["💗","✨","🎉","🌸","❤️"][i % 5];
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6500);
+    }
+}
+
+function celebrate() {
+    goTo(5);
+    confettiRain();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Öz Ulduzunu Tap ⭐</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ overflow:hidden;
+ font-family:'Trebuchet MS',sans-serif;
+ background:radial-gradient(ellipse at 50% 50%,#47246f,#170e35 65%,#090719);
+ color:white;
+}
+#space{
+ position:relative;
+ width:100vw;
+ height:100dvh;
+ overflow:hidden;
+}
+#stars{
+ position:absolute;inset:0;
+}
+.star{
+ position:absolute;
+ color:#fff5bd;
+ cursor:pointer;
+ font-size:25px;
+ text-shadow:0 0 12px #ffe6a0,0 0 25px #f9a9ff;
+ animation:twinkle 1.5s infinite alternate;
+ transition:.4s;
+}
+.star:hover{transform:scale(1.5)}
+@keyframes twinkle{
+ from{opacity:.4;transform:scale(.8)}
+ to{opacity:1;transform:scale(1.2)}
+}
+#header{
+ position:absolute;top:20px;width:100%;
+ text-align:center;z-index:3;
+}
+h1{
+ color:#ffd7f3;
+ font-size:29px;
+ text-shadow:0 0 20px #ef91ff;
+}
+#counter{
+ display:inline-block;
+ background:#ffffff20;
+ border:1px solid #ffffff55;
+ border-radius:25px;
+ padding:10px 20px;
+ backdrop-filter:blur(10px);
+}
+#instruction{
+ position:absolute;bottom:35px;
+ width:100%;text-align:center;
+ color:#e8c9ff;font-size:14px;
+ z-index:3;padding:0 15px;
+}
+#intro{
+ position:absolute;inset:0;
+ background:#100b2deF;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;z-index:10;
+}
+button{
+ border:0;border-radius:30px;
+ padding:15px 30px;
+ background:linear-gradient(90deg,#c17aff,#f17dc4);
+ color:white;font-size:17px;
+ font-weight:bold;cursor:pointer;
+ box-shadow:0 0 25px #c17aff77;
+}
+.hidden{display:none!important}
+#result{
+ position:absolute;inset:0;
+ z-index:20;
+ display:none;
+ flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:radial-gradient(circle,#713c9d,#180e39 75%);
+}
+#result.show{display:flex;animation:fade 1s}
+@keyframes fade{
+ from{opacity:0;transform:scale(.8)}
+ to{opacity:1;transform:scale(1)}
+}
+.bigheart{
+ font-size:90px;
+ animation:heartbeat 1s infinite;
+ filter:drop-shadow(0 0 25px #ff75d2);
+}
+@keyframes heartbeat{
+ 50%{transform:scale(1.2)}
+}
+.burst{
+ position:absolute;
+ pointer-events:none;
+ font-size:24px;
+ animation:explode 1s forwards;
+ z-index:15;
+}
+@keyframes explode{
+ to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+.nebula{
+ position:absolute;
+ width:300px;height:300px;
+ border-radius:50%;
+ background:#c05aff;
+ filter:blur(110px);
+ opacity:.13;
+ animation:float 10s infinite alternate;
+}
+@keyframes float{
+ to{transform:translate(100px,100px)}
+}
+</style>
+</head>
+<body>
+
+<div id="space">
+
+ <div class="nebula" style="top:10%;left:5%"></div>
+ <div class="nebula" style="bottom:5%;right:0;background:#ff68b6"></div>
+
+ <div id="stars"></div>
+
+ <div id="header">
+  <h1>✨ ÖZ ULDUZUNU TAP ✨</h1>
+  <div id="counter">⭐ 0 / 5</div>
+ </div>
+
+ <div id="instruction">
+  Qalaktikadakı gizli ulduzları tap və onlara toxun! 💜
+ </div>
+
+ <div id="intro">
+  <div style="font-size:75px">🌌</div>
+  <h1>Sehrli qalaktika</h1>
+  <p>Burada 5 xüsusi ulduz gizlənib. Hamısını tapmağa hazırsan?</p>
+  <button id="start">QALAKTİKAYA DAXİL OL ⭐</button>
+ </div>
+
+ <div id="result">
+  <div class="bigheart">💖</div>
+  <h1>ULDUZLAR TAMAMLANDI!</h1>
+  <p style="font-size:18px;line-height:1.6">
+   Bütün ulduzları tapdın!<br>
+   Qalaktikanın ən parlaq ulduzu sənsən. ✨
+  </p>
+  <div style="font-size:55px">🌟💗🌟</div>
+  <button onclick="location.reload()">YENİDƏN OYNA</button>
+ </div>
+
+</div>
+
+<script>
+const space=document.getElementById("space");
+const starsArea=document.getElementById("stars");
+const counter=document.getElementById("counter");
+
+let found=0;
+let started=false;
+
+const positions=[
+ [15,25],[75,20],[45,42],[85,65],[22,72]
+];
+
+const messages=[
+ "Birinci ulduz parladı! ✨",
+ "İkinci ulduz da sənin oldu! 💗",
+ "Qalaktika daha da parlayır! 🌟",
+ "Son ulduzlara yaxınlaşırsan! 💜",
+ "Bütün sehrli ulduzlar tapıldı! 💖"
+];function createBurst(x,y){
+ for(let i=0;i<24;i++){
+  const b=document.createElement("div");
+  b.className="burst";
+  b.textContent=["💗","✨","⭐","💕"][Math.floor(Math.random()*4)];
+  b.style.left=x+"px";
+  b.style.top=y+"px";
+  b.style.setProperty("--x",(Math.random()*240-120)+"px");
+  b.style.setProperty("--y",(Math.random()*240-120)+"px");
+  space.appendChild(b);
+  setTimeout(()=>b.remove(),1100);
+ }
+}
+
+function makeStars(){
+ positions.forEach((pos,i)=>{
+  const star=document.createElement("div");
+  star.className="star";
+  star.textContent="✦";
+  star.style.left=pos[0]+"%";
+  star.style.top=pos[1]+"%";
+  star.style.fontSize=(32+Math.random()*15)+"px";
+
+  star.onclick=()=>{
+   if(star.dataset.found)return;
+   star.dataset.found="yes";
+
+   const rect=star.getBoundingClientRect();
+   createBurst(rect.left,rect.top);
+
+   star.style.transform="scale(2)";
+   star.style.opacity="0";
+   star.style.pointerEvents="none";
+
+   found++;
+   counter.textContent="⭐ "+found+" / 5";
+
+   if(found===5){
+    setTimeout(()=>{
+     createBurst(innerWidth/2,innerHeight/2);
+     document.getElementById("result").classList.add("show");
+    },700);
+   }
+  };
+
+  starsArea.appendChild(star);
+ });
+}
+
+function backgroundStars(){
+ for(let i=0;i<75;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.textContent="·";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=(10+Math.random()*15)+"px";
+  s.style.opacity=Math.random();
+  s.style.pointerEvents="none";
+  starsArea.appendChild(s);
+ }
+}
+
+document.getElementById("start").onclick=()=>{
+ if(started)return;
+ started=true;
+ document.getElementById("intro").classList.add("hidden");
+ backgroundStars();
+ makeStars();
+};
+</script>
+</body>
+</html>

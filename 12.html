@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Cat 🐱</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffe1ee,#e9dcff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    color: #a64c83;
+}
+
+.game {
+    width: 100%;
+    max-width: 420px;
+    background: #fff9fd;
+    border-radius: 30px;
+    padding: 22px;
+    box-shadow: 0 12px 40px #c57aa755;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    color: #e65b9c;
+    font-size: 29px;
+}
+
+.subtitle {
+    margin: 8px 0 20px;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.stat {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bar {
+    height: 12px;
+    background: #f1dce9;
+    border-radius: 20px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 80%;
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+#hungerBar { background: #ff9e75; }
+#loveBar { background: #ff68a5; }
+#energyBar { background: #a88aff; }
+#cleanBar { background: #72c9df; }
+
+.room {
+    height: 260px;
+    background: linear-gradient(#ffeaf5 65%,#f5c9df 65%);
+    border-radius: 25px;
+    margin: 20px 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.window {
+    position: absolute;
+    width: 75px;
+    height: 95px;
+    background: #bceaff;
+    border: 7px solid white;
+    border-radius: 12px;
+    top: 15px;
+    right: 20px;
+}
+
+.window::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background: white;
+    left: 50%;
+}
+
+.cat {
+    font-size: 105px;
+    cursor: default;
+    z-index: 2;
+    transition: transform .3s;
+    animation: idle 2s infinite ease-in-out;
+}
+
+@keyframes idle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.cat.jump {
+    animation: jump .5s ease;
+}
+
+@keyframes jump {
+    50% { transform: translateY(-45px) rotate(10deg); }
+}
+
+.cat.sleep {
+    animation: sleep 3s infinite ease-in-out;
+}
+
+@keyframes sleep {
+    50% { transform: translateY(5px) scale(.96); }
+}
+
+#reaction {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    font-size: 23px;
+    font-weight: bold;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+#reaction.show {
+    opacity: 1;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.action {
+    border: none;
+    border-radius: 17px;
+    padding: 14px 5px;
+    background: #ffe1ef;
+    color: #b64f83;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action:active {
+    transform: scale(.94);
+}
+
+.action span {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.message {
+    margin-top: 18px;
+    min-height: 40px;
+    background: #fff0f7;
+    padding: 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.name {
+    color: #e65b9c;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>🐱 My Little Cat</h1>
+    <p class="subtitle">Balaca dostuna yaxşı bax! 💗</p>
+
+    <div class="stats">
+
+        <div class="stat">
+            🍖 ACLIQ
+            <div class="bar">
+                <div class="fill" id="hungerBar"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            ❤️ SEVGİ
+            <div class="bar">
+                <div class="fill" id="loveBar"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            ⚡ ENERJİ
+            <div class="bar">
+                <div class="fill" id="energyBar"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            🛁 TƏMİZLİK
+            <div class="bar">
+                <div class="fill" id="cleanBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="room"><div class="window"></div>
+
+        <div id="reaction">💗</div>
+
+        <div class="cat" id="cat">🐱</div>
+
+    </div>
+
+    <div class="actions">
+
+        <button class="action" id="feed">
+            <span>🍖</span>
+            Yemək ver
+        </button>
+
+        <button class="action" id="play">
+            <span>🧶</span>
+            Oynat
+        </button>
+
+        <button class="action" id="bath">
+            <span>🛁</span>
+            Yuyundur
+        </button>
+
+        <button class="action" id="sleep">
+            <span>😴</span>
+            Yatızdır
+        </button>
+
+        <button class="action" id="pet">
+            <span>💕</span>
+            Sığalla
+        </button>
+
+        <button class="action" id="wake">
+            <span>☀️</span>
+            Oyat
+        </button>
+
+    </div>
+
+    <div class="message" id="message">
+        Salam! Mən sənin balaca pişiyinəm! 🥺❤️
+    </div>
+
+</div>
+
+<script>
+const cat = document.getElementById("cat");
+const reaction = document.getElementById("reaction");
+const message = document.getElementById("message");
+
+let hunger = 80;
+let love = 70;
+let energy = 85;
+let clean = 90;
+let sleeping = false;
+
+function update() {
+    document.getElementById("hungerBar").style.width = hunger + "%";
+    document.getElementById("loveBar").style.width = love + "%";
+    document.getElementById("energyBar").style.width = energy + "%";
+    document.getElementById("cleanBar").style.width = clean + "%";
+}
+
+function react(emoji, text, animation = false) {
+    reaction.textContent = emoji;
+    reaction.classList.add("show");
+
+    message.textContent = text;
+
+    if (animation) {
+        cat.classList.remove("jump");
+        void cat.offsetWidth;
+        cat.classList.add("jump");
+    }
+
+    setTimeout(() => {
+        reaction.classList.remove("show");
+    }, 1600);
+}
+
+function checkSleep() {
+    if (sleeping) {
+        react("😴", "Mən yatıram! Əvvəlcə məni oyat. 💤");
+        return true;
+    }
+    return false;
+}
+
+document.getElementById("feed").onclick = () => {
+    if (checkSleep()) return;
+
+    if (hunger >= 100) {
+        react("😽", "Artıq doyunca yemişəm! ❤️");
+        return;
+    }
+
+    hunger = Math.min(100, hunger + 25);
+    love = Math.min(100, love + 5);
+    clean = Math.max(0, clean - 3);
+
+    update();
+    react("😋", "MİYAV! Yemək çox dadlı idi! 🍖", true);
+};
+
+document.getElementById("play").onclick = () => {
+    if (checkSleep()) return;
+
+    if (energy < 15) {
+        react("🥱", "Çox yorulmuşam. Bir az yatım!");
+        return;
+    }
+
+    energy = Math.max(0, energy - 15);
+    love = Math.min(100, love + 12);
+    hunger = Math.max(0, hunger - 7);
+
+    update();
+    react("😻", "YEEEE! Səninlə oynamaq çox gözəldir! 🧶", true);
+};
+
+document.getElementById("bath").onclick = () => {
+    if (checkSleep()) return;
+
+    clean = 100;
+    love = Math.max(0, love - 3);
+
+    update();
+    react("🫧", "Miyav! İndi lap təmizəm! 🛁", true);
+};
+
+document.getElementById("pet").onclick = () => {
+    if (checkSleep()) return;
+
+    love = Math.min(100, love + 15);
+
+    update();
+    react("💕", "Prrrr... Səni çox sevirəm! 🥺", true);
+};
+
+document.getElementById("sleep").onclick = () => {
+    if (sleeping) {
+        react("😴", "Onsuz da yatıram!");
+        return;
+    }
+
+    sleeping = true;
+    cat.classList.add("sleep");
+    cat.textContent = "😺";
+
+    react("💤", "Şirin yuxular... Zzz...");
+};
+
+document.getElementById("wake").onclick = () => {
+    if (!sleeping) {
+        react("😸", "Mən onsuz da oyağam!");
+        return;
+    }
+
+    sleeping = false;
+    cat.classList.remove("sleep");
+    cat.textContent = "🐱";
+
+    energy = Math.min(100, energy + 30);
+
+    update();
+    react("☀️", "Sabahın xeyir! Yenidən hazıram! 💗", true);
+};
+
+setInterval(() => {
+    if (!sleeping) {
+        hunger = Math.max(0, hunger - 1);
+        energy = Math.max(0, energy - 0.5);
+        clean = Math.max(0, clean - 0.3);
+    } else {
+        energy = Math.min(100, energy + 2);
+    }
+
+    update();
+}, 3000);
+
+update();
+</script>
+
+</body>
+</html>

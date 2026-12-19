@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dünyanın ən gözəl qızı ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ef, #e9d5ff, #ffd6e7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #713b69;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #ff75aa;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.8);
+    padding: 30px 22px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 45px #d58bb755;
+    border: 2px solid white;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1 {
+    color: #e45c9b;
+    font-size: 26px;
+    line-height: 1.35;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #a477a0;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 25px 0 18px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.option {
+    border: 2px solid #f5c3dc;
+    background: #fff5fa;
+    color: #a44e80;
+    padding: 14px;
+    border-radius: 16px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .25s;
+    font-weight: bold;
+}
+
+.option:hover {
+    background: #ffdaec;
+    transform: scale(1.03);
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.progress {
+    width: 100%;
+    height: 9px;
+    background: #f6d9e9;
+    border-radius: 20px;
+    margin-top: 22px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ff75aa,#bd78e8);
+    transition: .5s;
+}
+
+.message {
+    min-height: 25px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #d65c96;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.big-heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.loader {
+    width: 65px;
+    height: 65px;
+    border: 6px solid #f8d5e9;
+    border-top: 6px solid #e45c9b;
+    border-radius: 50%;
+    margin: 25px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.final-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 20px;
+    margin-top: 15px;
+    animation: photo 1.5s ease;
+}
+
+@keyframes photo {
+    from { opacity: 0; transform: scale(.5) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.final-text {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #d34d91;
+    font-weight: bold;
+}
+
+.shake {
+    animation: shake .35s;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-5px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="game">
+
+    <div class="big-heart">💗</div>
+
+    <h1>DÜNYANIN ƏN GÖZƏL QIZINI YARADIRIQ!</h1>
+
+    <p class="subtitle">
+        Görək, dünyanın ən şirin qızını nə qədər yaxşı tanıyırsan? 🥹
+    </p>
+
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <div class="message" id="message"></div>
+
+        <div class="progress">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+    </div>
+
+    <div id="loading" class="hidden">
+        <div class="big-heart">💞</div>
+        <h1>Qarışım hazırlanır...</h1>
+        <p>Ən gözəl xüsusiyyətlər birləşdirilir 🧪</p>
+        <div class="loader"></div>
+        <p id="loadingText">Gözləyin, sehr baş verir...</p>
+    </div><div id="result" class="hidden">
+        <div class="big-heart">💖</div>
+        <h1>PUFFFF! ✨</h1>
+        <p class="final-text">Qarışım hazırdır!</p>
+
+        <img src="1.jpg" class="final-img" alt="Dünyanın ən gözəl qızı">
+
+        <p class="final-text">
+            Nəticə: Dünyanın ən gözəl qızının gözləriii! ❤️
+            <br>
+            Amma bir dənədir, təkrarı yoxdur! 🥹
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        q: "Adı səncə nə olsun? 💗",
+        options: ["Aylin", "Aini", "Leyla", "Mələk"],
+        correct: "Aini"
+    },
+    {
+        q: "Yaşı səncə neçə olsun? 🎀",
+        options: ["16", "18", "17", "19"],
+        correct: "17"
+    },
+    {
+        q: "Səncə haralı olsun? 🌍",
+        options: ["Türkiyə", "Azərbaycan", "Qazaxıstan", "Rusiya"],
+        correct: "Qazaxıstan"
+    },
+    {
+        q: "Səncə milliyyəti nə olsun? 🌸",
+        options: ["Türk", "Ahıska", "Azərbaycanlı", "Rus"],
+        correct: "Ahıska"
+    },
+    {
+        q: "Səncə hansı oyunu oynasın? 🎮",
+        options: ["PUBG", "Minecraft", "Roblox", "Free Fire"],
+        correct: "Free Fire"
+    }
+];
+
+let current = 0;
+let locked = false;
+
+function showQuestion() {
+    const q = questions[current];
+
+    document.getElementById("question").textContent = q.q;
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("message").textContent = "";
+
+    q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = option;
+
+        btn.onclick = () => choose(option, btn);
+
+        document.getElementById("options").appendChild(btn);
+    });
+
+    document.getElementById("bar").style.width =
+        (current / questions.length * 100) + "%";
+}
+
+function choose(answer, button) {
+    if (locked) return;
+
+    const correct = questions[current].correct;
+
+    if (answer === correct) {
+        locked = true;
+        button.style.background = "#d7ffd9";
+        button.style.borderColor = "#83d995";
+
+        document.getElementById("message").textContent =
+            "Düzgün cavab! Aferin sənə! 💗";
+
+        createHearts(15);
+
+        setTimeout(() => {
+            current++;
+            locked = false;
+
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                startLoading();
+            }
+        }, 1100);
+
+    } else {
+        document.getElementById("message").textContent =
+            "Ayyy, səhv oldu! Bir də düşün 😝";
+
+        button.classList.add("shake");
+
+        setTimeout(() => button.classList.remove("shake"), 400);
+    }
+}
+
+function createHearts(count) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent = ["💗","💕","💖","✨"][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random()*3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6500);
+        }, i * 100);
+    }
+}
+
+function startLoading() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("loading").classList.remove("hidden");
+
+    const texts = [
+        "Göz rəngi seçilir... 👀",
+        "Gözəllik əlavə edilir... 🌸",
+        "Şirinlik artırılır... 🍓",
+        "Sevgi qarışdırılır... 💗",
+        "Son toxunuşlar edilir... ✨"
+    ];
+
+    let i = 0;
+
+    const interval = setInterval(() => {
+        if (i < texts.length) {
+            document.getElementById("loadingText").textContent = texts[i];
+            i++;
+        } else {
+            clearInterval(interval);
+
+            document.getElementById("loading").classList.add("hidden");
+            document.getElementById("result").classList.remove("hidden");
+
+            createHearts(40);
+        }
+    }, 1100);
+}
+
+showQuestion();
+
+setInterval(() => createHearts(1), 1300);
+
+</script>
+
+</body>
+</html>

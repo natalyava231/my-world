@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Question For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffdae9,#e8d8ff,#ffd6e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c44883;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: 90%;
+    max-width: 390px;
+    padding: 35px 24px;
+    text-align: center;
+    background: #ffffffdc;
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px #bd649655;
+    position: relative;
+    z-index: 2;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.big-heart {
+    font-size: 75px;
+    animation: beat 1.2s infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 15px;
+    color: #e34c95;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #a45b89;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 27px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.93);
+}
+
+.yes {
+    background: linear-gradient(135deg,#ff5c9d,#c16bff);
+    color: white;
+    box-shadow: 0 5px 15px #d46aa777;
+}
+
+.no {
+    background: #f4e3ed;
+    color: #a45b89;
+}
+
+.result {
+    display: none;
+}
+
+.result h1 {
+    font-size: 30px;
+}
+
+.result .big-heart {
+    font-size: 90px;
+}
+
+.small-text {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+#noMessage {
+    display: none;
+    margin-top: 20px;
+    padding: 13px;
+    background: #fff0f6;
+    border-radius: 15px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card" id="question">
+
+    <div class="big-heart">💗</div>
+
+    <h1>Sənə bir sualım var...</h1>
+
+    <p>
+        Bəlkə bunu deməyə bir az gecikmişəm,
+        amma artıq içimdə saxlamaq istəmirəm.
+        <br><br>
+        Səninlə danışmaq, gülmək və vaxt keçirmək
+        mənim üçün çox gözəldir.
+        <br><br>
+        ❤️ Mənim sevgilim olarsan?
+    </p>
+
+    <div class="buttons">
+        <button class="yes" id="yes">BƏLİ ❤️</button>
+        <button class="no" id="no">XEYR</button>
+    </div>
+
+    <div id="noMessage">
+        Cavabın nə olursa olsun, səmimiyyətinə hörmət edirəm. ❤️
+    </div>
+
+    <p class="small-text">Sənin üçün hazırlanıb 💌</p>
+
+</div>
+
+<div class="card result" id="success">
+
+    <div class="big-heart">🥹❤️</div>
+
+    <h1>BU GÜNÜ HEÇ UNUTMAYACAĞAM!</h1>
+
+    <p>
+        Mənə bu xoşbəxtliyi yaşatdığın üçün
+        təşəkkür edirəm.
+        <br><br>
+        Söz verirəm, səni tanımağa,
+        anlamağa və birlikdə gözəl
+        xatirələr yaratmağa çalışacağam.
+        <br><br>
+        Yaxşı ki, varsan. 💗
+    </p>
+
+    <div class="big-heart">💐</div>
+
+</div>
+
+<script>
+
+const hearts = document.getElementById("hearts");
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["❤️","💗","💕","💖","🌸"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    hearts.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}setInterval(createHeart, 400);
+
+document.getElementById("yes").addEventListener("click", () => {
+
+    document.getElementById("question").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    for (let i = 0; i < 80; i++) {
+        setTimeout(createHeart, i * 35);
+    }
+
+});
+
+document.getElementById("no").addEventListener("click", () => {
+    document.getElementById("noMessage").style.display = "block";
+});
+
+</script>
+
+</body>
+</html>

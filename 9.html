@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Garden 🌷</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;background:#171b45;font-family:Arial;color:white}
+#sky{position:absolute;inset:0;background:linear-gradient(#171b45,#55416f 70%,#c17a94);transition:2s}
+.moon{position:absolute;top:45px;right:35px;width:60px;height:60px;border-radius:50%;background:#fff1ce;box-shadow:0 0 35px #fff1ce;transition:1s}
+#ground{position:absolute;bottom:0;width:100%;height:24%;background:linear-gradient(#426b42,#142e29);border-radius:50% 50% 0 0/12% 12% 0 0}
+#garden{position:absolute;inset:0;pointer-events:none}
+#ui{position:absolute;top:25px;width:100%;text-align:center;z-index:10}
+h1{font-size:24px;text-shadow:0 0 15px pink;margin-bottom:10px}
+#hint{font-size:13px;color:#f5d9ed}
+#count{position:absolute;top:100px;width:100%;text-align:center;color:#ffe0f1;font-size:14px}
+.controls{position:absolute;bottom:25px;left:0;width:100%;display:flex;justify-content:center;gap:8px;z-index:100;padding:0 8px}
+button{border:0;border-radius:25px;padding:13px 15px;color:white;font-size:13px;background:#bd77a8;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 20px #0005}
+button:active{transform:scale(.94)}
+.flower{position:absolute;bottom:22%;width:100px;height:180px;transform-origin:bottom center;animation:grow 2s forwards}
+@keyframes grow{from{scale:1 .05}to{scale:1 1}}
+.stem{position:absolute;bottom:0;left:49px;width:5px;height:125px;background:#55a568;border-radius:10px}
+.leaf{position:absolute;width:32px;height:15px;background:#5da96b;border-radius:100% 0 100% 0}
+.left{left:20px;bottom:55px;transform:rotate(15deg)}
+.right{right:18px;bottom:80px;transform:rotate(80deg) scaleX(-1)}
+.bloom{position:absolute;left:50px;top:25px;width:70px;height:70px;animation:open 1.5s 1s both}
+@keyframes open{from{scale:0;rotate:-90deg}to{scale:1;rotate:0deg}}
+.petal{position:absolute;width:25px;height:38px;left:22px;top:0;background:var(--petal);border-radius:50%;transform-origin:50% 35px;box-shadow:0 0 12px #ffffff55}
+.petal:nth-child(1){transform:rotate(0deg)}
+.petal:nth-child(2){transform:rotate(60deg)}
+.petal:nth-child(3){transform:rotate(120deg)}
+.petal:nth-child(4){transform:rotate(180deg)}
+.petal:nth-child(5){transform:rotate(240deg)}
+.petal:nth-child(6){transform:rotate(300deg)}
+.center{position:absolute;left:29px;top:26px;width:18px;height:18px;border-radius:50%;background:#ffdc71}
+.butterfly{position:absolute;font-size:25px;animation:fly 8s infinite ease-in-out}
+@keyframes fly{0%,100%{translate:0 0}50%{translate:90px -50px}}
+.drop{position:absolute;font-size:22px;animation:drop 1s forwards;pointer-events:none}
+@keyframes drop{from{transform:translateY(-50px);opacity:0}30%{opacity:1}to{transform:translateY(100px);opacity:0}}
+.star{position:absolute;width:3px;height:3px;background:white;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;scale:.4}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="moon" id="moon"></div>
+<div id="garden"></div>
+<div id="ground"></div>
+
+<div id="ui">
+<h1>🌷 My Little Garden 🌷</h1>
+<div id="hint">Bağına toxum ək və onu böyüt ❤️</div>
+</div>
+
+<div id="count">🌸 0 çiçək</div>
+
+<div class="controls">
+<button id="plant">🌱 Toxum ək</button>
+<button id="water">💧 Su ver</button>
+<button id="skyBtn">🌙 Gecə / Gündüz</button>
+</div>
+
+<script>
+const garden=document.getElementById("garden");
+const hint=document.getElementById("hint");
+const count=document.getElementById("count");
+const sky=document.getElementById("sky");
+const moon=document.getElementById("moon");
+
+let flowers=0;
+let day=false;
+
+const colors=["#ff9bc8","#f8a5b8","#c6a0ff","#fff0a6","#ffb5e8","#f6a6d5"];
+
+document.getElementById("plant").addEventListener("click",()=>{
+ if(flowers>=18){
+  hint.textContent="Bağın artıq möhtəşəmdir! ❤️";
+  return;
+ }const f=document.createElement("div");
+ f.className="flower";
+ f.style.left=(5+Math.random()*85)+"%";
+ f.style.scale=(0.65+Math.random()*0.5);
+ f.style.setProperty("--petal",colors[Math.floor(Math.random()*colors.length)]);
+
+ const stem=document.createElement("div");
+ stem.className="stem";
+
+ const leaf1=document.createElement("div");
+ leaf1.className="leaf left";
+
+ const leaf2=document.createElement("div");
+ leaf2.className="leaf right";
+
+ const bloom=document.createElement("div");
+ bloom.className="bloom";
+
+ for(let i=0;i<6;i++){
+  const p=document.createElement("div");
+  p.className="petal";
+  bloom.appendChild(p);
+ }
+
+ const center=document.createElement("div");
+ center.className="center";
+ bloom.appendChild(center);
+
+ f.append(stem,leaf1,leaf2,bloom);
+ garden.appendChild(f);
+
+ flowers++;
+ count.textContent="🌸 "+flowers+" çiçək";
+ hint.textContent=flowers===1?"İlk çiçəyin böyüyür! 🌷":"Bağın gözəlləşir! ❤️";
+});
+
+document.getElementById("water").addEventListener("click",()=>{
+ for(let i=0;i<15;i++){
+  const d=document.createElement("div");
+  d.className="drop";
+  d.textContent="💧";
+  d.style.left=Math.random()*100+"%";
+  d.style.top=Math.random()*45+"%";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),1100);
+ }
+ hint.textContent="Bağın su ilə canlandı! 💦";
+});
+
+document.getElementById("skyBtn").addEventListener("click",()=>{
+ day=!day;
+ sky.style.background=day
+ ?"linear-gradient(#74b9e8,#e9b9d3 70%,#e5a77c)"
+ :"linear-gradient(#171b45,#55416f 70%,#c17a94)";
+ moon.style.opacity=day?"0":"1";
+ hint.textContent=day?"Günəşli bir gün ☀️":"Sehrli bir gecə 🌙";
+});
+
+for(let i=0;i<65;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*75+"%";
+ document.body.appendChild(s);
+}
+
+for(let i=0;i<4;i++){
+ const b=document.createElement("div");
+ b.className="butterfly";
+ b.textContent="🦋";
+ b.style.left=Math.random()*75+"%";
+ b.style.top=(25+Math.random()*40)+"%";
+ b.style.animationDelay=Math.random()*5+"s";
+ garden.appendChild(b);
+}
+</script>
+</body>
+</html>

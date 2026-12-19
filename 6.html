@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevgi Avtomatı 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#ffe1ef,#e7d7ff);
+ font-family:'Trebuchet MS',sans-serif;
+ color:#b84e88;
+ display:flex;justify-content:center;align-items:center;
+ overflow:hidden;
+}
+#app{
+ width:100%;max-width:480px;padding:18px;
+ text-align:center;
+}
+h1{color:#e45c9c;font-size:28px}
+p{font-size:14px}
+.machine{
+ position:relative;
+ width:100%;max-width:350px;
+ height:420px;margin:15px auto;
+ background:linear-gradient(135deg,#ff9ec6,#ef6ca7);
+ border:9px solid #fff0f7;
+ border-radius:25px;
+ box-shadow:0 12px 30px #b9568a55;
+ overflow:hidden;
+}
+.glass{
+ position:absolute;inset:10px 10px 55px;
+ background:linear-gradient(160deg,#ffffffb8,#ffdbed88);
+ border:4px solid #fff;
+ border-radius:16px;
+ overflow:hidden;
+}
+.top{
+ position:absolute;top:0;width:100%;height:35px;
+ background:#f8c5df;
+ border-bottom:3px solid white;
+ z-index:5;
+}
+.rail{
+ position:absolute;top:32px;left:0;
+ width:100%;height:5px;background:#fff;
+}
+.claw{
+ position:absolute;top:34px;left:50%;
+ transform:translateX(-50%);
+ width:55px;height:95px;
+ z-index:6;
+ transition:top 1s ease,left .3s ease;
+}
+.string{
+ width:4px;height:45px;
+ background:#b78aa7;margin:auto;
+}
+.hook{
+ width:45px;height:45px;
+ font-size:40px;text-align:center;
+ line-height:45px;
+}
+.toys{
+ position:absolute;bottom:0;width:100%;
+ height:150px;
+ display:flex;align-items:flex-end;
+ justify-content:space-around;
+ padding:0 8px;
+}
+.toy{
+ font-size:43px;
+ filter:drop-shadow(0 3px 3px #ad6a9a55);
+ transition:.5s;
+}
+.toy.caught{
+ transform:translateY(-130px) scale(.7);
+ opacity:0;
+}
+.controls{
+ display:flex;justify-content:center;
+ gap:15px;margin-top:12px;
+}
+button{
+ border:0;border-radius:20px;
+ padding:14px 22px;
+ background:linear-gradient(90deg,#ff73aa,#c27bed);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 5px 15px #c65a9755;
+}
+button:disabled{opacity:.5}
+#message{
+ min-height:25px;font-weight:bold;
+ color:#d44e94;
+}
+.panel{
+ background:#ffffffaa;
+ border-radius:15px;padding:12px;
+}
+#result{
+ position:fixed;inset:0;
+ background:linear-gradient(145deg,#ffe4f0,#eadbff);
+ display:none;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;padding:20px;z-index:20;
+}
+#result.show{display:flex;animation:pop .7s}
+@keyframes pop{
+ from{opacity:0;transform:scale(.8)}
+ to{opacity:1;transform:scale(1)}
+}
+#prize{font-size:100px;animation:bounce 1s infinite alternate}
+@keyframes bounce{to{transform:translateY(-15px) rotate(8deg)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="app">
+ <h1>🎀 SEVGİ AVTOMATI 🎀</h1>
+ <p>Görək, hansı hədiyyəni tuta biləcəksən! 💗</p>
+
+ <div class="panel">
+  💝 Tutulan hədiyyələr: <b id="score">0</b>
+ </div>
+
+ <div class="machine">
+  <div class="glass">
+   <div class="top"></div>
+   <div class="rail"></div>
+
+   <div class="claw" id="claw">
+    <div class="string"></div>
+    <div class="hook">🪝</div>
+   </div>
+
+   <div class="toys" id="toys">
+    <div class="toy">🧸</div>
+    <div class="toy">💗</div>
+    <div class="toy">🐱</div>
+    <div class="toy">🎁</div>
+    <div class="toy">💕</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="controls">
+  <button id="left">⬅ SOL</button>
+  <button id="drop">TUT! 💗</button>
+  <button id="right">SAĞ ➡</button>
+ </div>
+
+ <p id="message">Pəncəni hərəkət etdir və hədiyyəni tut!</p>
+ <button id="again" class="hidden">YENİDƏN OYNA</button>
+</div>
+
+<div id="result">
+ <div style="font-size:55px">🎉💖🎉</div>
+ <h1>HƏDİYYƏ QAZANDIN!</h1>
+ <div id="prize">🧸</div>
+ <p id="prizeText" style="font-size:19px;font-weight:bold"></p>
+ <button onclick="location.reload()">YENİDƏN OYNA 🎀</button>
+</div><script>
+const claw=document.getElementById("claw");
+const toys=[...document.querySelectorAll(".toy")];
+const message=document.getElementById("message");
+const dropBtn=document.getElementById("drop");
+const leftBtn=document.getElementById("left");
+const rightBtn=document.getElementById("right");
+
+let position=50;
+let busy=false;
+let collected=0;
+let currentToy=null;
+let moves=0;
+
+function move(direction){
+ if(busy)return;
+ position=Math.max(12,Math.min(88,position+direction*10));
+ claw.style.left=position+"%";
+}
+
+leftBtn.onclick=()=>move(-1);
+rightBtn.onclick=()=>move(1);
+
+function drop(){
+ if(busy)return;
+ busy=true;
+ dropBtn.disabled=true;
+ leftBtn.disabled=true;
+ rightBtn.disabled=true;
+
+ message.textContent="Pəncə aşağı enir... 😳";
+
+ claw.style.top="220px";
+
+ setTimeout(()=>{
+  let available=toys.filter(t=>!t.classList.contains("caught"));
+
+  if(available.length===0){
+   finish(false);
+   return;
+  }
+
+  const targetX=position/100*350;
+  currentToy=available.reduce((best,t)=>{
+   const rect=t.getBoundingClientRect();
+   const center=rect.left+rect.width/2;
+   const distance=Math.abs(center-(document.querySelector(".glass").getBoundingClientRect().left+targetX));
+   return !best||distance<best.distance?{toy:t,distance}:best;
+  },null);
+
+  const success=currentToy.distance<43;
+
+  message.textContent=success?
+   "VAY! Pəncə hədiyyəni tutdu! 💗":
+   "Ayyy, bu dəfə tuta bilmədi! 😭";
+
+  claw.style.top="34px";
+
+  setTimeout(()=>{
+   if(success){
+    currentToy.toy.classList.add("caught");
+    collected++;
+    document.getElementById("score").textContent=collected;
+   }
+
+   moves++;
+
+   if(toys.every(t=>t.classList.contains("caught"))||moves>=5){
+    finish(true);
+   }else{
+    busy=false;
+    dropBtn.disabled=false;
+    leftBtn.disabled=false;
+    rightBtn.disabled=false;
+   }
+  },1100);
+
+ },1000);
+}
+
+function finish(hasPrize){
+ document.getElementById("app").classList.add("hidden");
+
+ const prizeList=["🧸","💗","🐱","🎁","💕"];
+ const prize=prizeList[Math.floor(Math.random()*prizeList.length)];
+
+ document.getElementById("prize").textContent=prize;
+ document.getElementById("prizeText").textContent=
+ collected>0?
+ "Sən "+collected+" hədiyyə qazandın! Ən böyük hədiyyə isə özünsən! 💖":
+ "Bu dəfə hədiyyə tuta bilmədin, amma yenidən cəhd edə bilərsən! 🥹";
+
+ document.getElementById("result").classList.add("show");
+}
+
+dropBtn.onclick=drop;
+</script>
+
+</body>
+</html>

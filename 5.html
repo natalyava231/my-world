@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehrli Hədiyyə 🎁</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(145deg,#ffe3f0,#e9d5ff,#ffd8e9);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#c44f91;
+}
+
+#app{
+ width:100%;
+ max-width:500px;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ position:relative;
+ z-index:2;
+}
+
+h1{
+ font-size:29px;
+ color:#df62a0;
+ text-shadow:0 3px 12px #fff;
+}
+
+.subtitle{
+ color:#a86a9b;
+ font-size:15px;
+ margin-bottom:30px;
+}
+
+.scene{
+ position:relative;
+ width:240px;
+ height:230px;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+ margin:20px auto;
+}
+
+.box{
+ position:absolute;
+ bottom:25px;
+ width:180px;
+ height:125px;
+ background:linear-gradient(135deg,#ff8dbb,#e94f96);
+ border-radius:8px 8px 15px 15px;
+ box-shadow:0 15px 30px #c64a8b55;
+}
+
+.box::before{
+ content:"";
+ position:absolute;
+ left:70px;
+ width:40px;
+ height:100%;
+ background:#ffe0ed;
+}
+
+.lid{
+ position:absolute;
+ bottom:145px;
+ width:205px;
+ height:43px;
+ background:linear-gradient(135deg,#ffb1d1,#f45c9d);
+ border-radius:9px;
+ box-shadow:0 5px 12px #d66a9a55;
+ z-index:3;
+ transition:1s ease;
+}
+
+.lid::before{
+ content:"";
+ position:absolute;
+ left:82px;
+ width:40px;
+ height:100%;
+ background:#fff0f7;
+}
+
+.ribbon{
+ position:absolute;
+ bottom:184px;
+ font-size:52px;
+ z-index:4;
+ transition:.5s;
+}
+
+.scene.shake{
+ animation:shake .45s;
+}
+
+@keyframes shake{
+ 0%,100%{transform:translateX(0) rotate(0)}
+ 25%{transform:translateX(-9px) rotate(-3deg)}
+ 50%{transform:translateX(9px) rotate(3deg)}
+ 75%{transform:translateX(-6px)}
+}
+
+.scene.open .lid{
+ transform:translateY(-125px) rotate(-20deg);
+ opacity:0;
+}
+
+.scene.open .ribbon{
+ transform:translateY(-160px) scale(0);
+ opacity:0;
+}
+
+.scene.open .box{
+ animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+ to{box-shadow:0 0 45px #ff8dc3}
+}
+
+button{
+ border:0;
+ padding:15px 35px;
+ border-radius:30px;
+ background:linear-gradient(90deg,#ff75ae,#c37aeb);
+ color:white;
+ font-weight:bold;
+ font-size:17px;
+ cursor:pointer;
+ box-shadow:0 7px 20px #d47bb655;
+ margin-top:15px;
+}
+
+button:disabled{opacity:.6}
+
+#result{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:linear-gradient(145deg,#ffe5f2,#e9d9ff);
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ overflow:auto;
+}
+
+#result.show{
+ display:flex;
+ animation:appear 1s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.photo{
+ width:90%;
+ max-width:340px;
+ max-height:55vh;
+ object-fit:contain;
+ border-radius:22px;
+ border:5px solid white;
+ box-shadow:0 10px 35px #b85b9755;
+ animation:photo 1.5s ease;
+}
+
+@keyframes photo{
+ from{transform:scale(.3) rotate(-10deg);opacity:0}
+ to{transform:scale(1) rotate(0);opacity:1}
+}
+
+#result h1{font-size:32px}
+
+.sparkle{
+ position:fixed;
+ top:-40px;
+ pointer-events:none;
+ z-index:8;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+
+.hidden{display:none!important}
+
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+ <h1>🎀 SƏNİN ÜÇÜN SÜRPRİZ 🎀</h1>
+
+ <p class="subtitle">
+ Sehrli qutunun içində nə olduğunu görmək istəyirsən?
+ </p>
+
+ <div class="scene" id="scene">
+  <div class="box"></div>
+  <div class="lid"></div>
+  <div class="ribbon">🎀</div>
+ </div>
+
+ <button id="openBtn">HƏDİYYƏNİ AÇ 💗</button>
+
+ <p id="status">Qutuda balaca bir sehr gizlənib... ✨</p>
+
+</div>
+
+<div id="result">
+ <div style="font-size:65px">💖✨💖</div>
+ <h1>PUFFFF! SÜRPRİZ! 🎁</h1>
+ <img src="1.jpg" class="photo" alt="Sürpriz">
+ <p style="font-size:19px;color:#cf5999;font-weight:bold">
+  Bu qutunun ən gözəl sürprizi sənsən! 💗
+ </p>
+ <button onclick="location.reload()">YENİDƏN AÇ 🎀</button>
+</div><script>
+const scene=document.getElementById("scene");
+const btn=document.getElementById("openBtn");
+const statusText=document.getElementById("status");
+
+let opened=false;
+
+function sparkle(){
+ const s=document.createElement("div");
+ s.className="sparkle";
+ s.textContent=["💗","✨","💕","🌸","⭐"][Math.floor(Math.random()*5)];
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(15+Math.random()*25)+"px";
+ s.style.animationDuration=(3+Math.random()*3)+"s";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),6500);
+}
+
+setInterval(sparkle,250);
+
+function openGift(){
+ if(opened)return;
+ opened=true;
+ btn.disabled=true;
+ btn.textContent="AÇILIR... 💗";
+
+ scene.classList.add("shake");
+ statusText.textContent="Sehrli qutu oyanır... ✨";
+
+ setTimeout(()=>{
+  scene.classList.remove("shake");
+  scene.classList.add("open");
+  statusText.textContent="VAAAAAY! Sehr baş verdi! 💕";
+  btn.classList.add("hidden");
+ },700);
+
+ setTimeout(()=>{
+  for(let i=0;i<45;i++){
+   setTimeout(sparkle,i*35);
+  }
+ },1100);
+
+ setTimeout(()=>{
+  document.getElementById("result").classList.add("show");
+ },2500);
+}
+
+btn.addEventListener("click",openGift);
+</script>
+
+</body>
+</html>
