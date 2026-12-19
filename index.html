@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#160d20,#35152e,#170d25);
+ color:white;
+ padding:25px 16px 45px;
+}
+header{text-align:center;margin:25px auto 35px}
+header img{
+ width:115px;height:115px;object-fit:cover;
+ border-radius:50%;border:3px solid #ff9fca;
+ box-shadow:0 0 30px #ff5ca8;
+}
+h1{font-size:30px;color:#ffb5d7;margin:17px 0 8px}
+header p{color:#d9b8cb;font-size:14px}
+.grid{
+ max-width:750px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.game{
+ text-decoration:none;color:white;
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,180,215,.2);
+ border-radius:18px;padding:22px 10px;
+ text-align:center;transition:.2s;
+}
+.game:active{transform:scale(.95)}
+.game .emoji{font-size:30px;display:block;margin-bottom:12px}
+.game strong{font-size:15px}
+.game small{display:block;color:#d9b8cb;margin-top:7px}
+footer{text-align:center;color:#bda0b5;font-size:12px;margin-top:35px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<img src="1.jpg" alt="Our picture">
+<h1>Our Little World ♡</h1>
+<p>15 little games, one special world.</p>
+</header>
+
+<main class="grid" id="games"></main>
+
+<footer>Made with love ♡</footer>
+
+<script>
+const emojis = [
+"🌷","💗","🎀","🌙","🧸",
+"💌","✨","🌸","🦋","❤️",
+"🌹","⭐","💕","💞","♾️"
+];
+
+const games = document.getElementById("games");
+
+for(let i=1;i<=15;i++){
+ const a=document.createElement("a");
+ a.className="game";
+ a.href=i+".html";
+ a.innerHTML=
+ <span class="emoji">${emojis[i-1]}</span>
+ <strong>Game ${i}</strong>
+ <small>Click to play →</small>
+ ;
+ games.appendChild(a);
+}
+</script>
+
+</body>
+</html>
